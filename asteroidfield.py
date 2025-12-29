@@ -36,15 +36,10 @@ class AsteroidField(pygame.sprite.Sprite):
     ]
 
     def __init__(self):
-        print("AsteroidField.containers is:", self.containers)
         pygame.sprite.Sprite.__init__(self, self.containers)
         self.spawn_timer = 0.0
 
     def spawn(self, radius, position, velocity):
-        print("spawn() called with", radius, position, velocity)
-        print(
-            "Asteroid.containers at spawn time:", getattr(Asteroid, "containers", None)
-        )
         asteroid = Asteroid(position.x, position.y, radius)
         asteroid.velocity = velocity
         for group in Asteroid.containers:
@@ -54,7 +49,6 @@ class AsteroidField(pygame.sprite.Sprite):
         self.spawn_timer += dt
         if self.spawn_timer > ASTEROID_SPAWN_RATE_SECONDS:
             self.spawn_timer = 0
-            print("Spawning asteroid...")
 
             # spawn a new asteroid at a random edge
             edge = random.choice(self.edges)

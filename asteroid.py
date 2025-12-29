@@ -8,11 +8,7 @@ from constants import LINE_WIDTH, ASTEROID_MIN_RADIUS
 class Asteroid(CircleShape):
     # In asteroid.py
     def __init__(self, x, y, radius):
-        print("Asteroid.__init__ called")
-        print("Asteroid.containers:", getattr(Asteroid, "containers", None))
         super().__init__(x, y, radius)
-        print("After super().__init__, my groups():", self.groups())
-        print("Am I in groups?", len(self.groups()))
 
     def draw(self, screen):
         pygame.draw.circle(screen, "white", self.position, self.radius, LINE_WIDTH)
